@@ -1,0 +1,65 @@
+"use client"
+
+import * as React from "react"
+import { NavMain } from "@/components/nav-main"
+import { NavUser } from "@/components/nav-user"
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@/components/ui/sidebar"
+import { LayoutDashboardIcon, HandTruckIcon, UsersIcon } from "lucide-react"
+import { useAuthStore } from "@/stores/auth.store"
+import { useMemo } from "react"
+
+export type Role = "admin" | "staff" | "user";
+
+type NavItem = {
+  title: string
+  url: string
+  icon: React.ReactNode
+  allowedRoles?: Role[] // omitted = visible to everyone
+}
+
+const navMain: NavItem[] = [
+  { title: "Dashboard", url: "/dashboard", icon: <LayoutDashboardIcon /> },
+  { title: "Users", url: "/users", icon: <UsersIcon />, allowedRoles: ["admin"] },
+]
+
+export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const user = useAuthStore((state) => state.user);
+  const role = user?.role as Role;
+
+  const items = useMemo(
+    () => navMain.filter((item) => !item.allowedRoles || (role && item.allowedRoles.includes(role))),
+    [role]
+  )
+
+  return (
+    <Sidebar collapsible="offcanvas" {...props}>
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              className="data-[slot=sidebar-menu-button]:p-1.5!"
+              render={<a href="#" />}
+            >
+              <HandTruckIcon className="size-5!" />
+              <span className="text-base font-semibold">Kargo</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <NavMain items={items} />
+      </SidebarContent>
+      <SidebarFooter>
+        { user && <NavUser user={user} /> }
+      </SidebarFooter>
+    </Sidebar>
+  )
+}

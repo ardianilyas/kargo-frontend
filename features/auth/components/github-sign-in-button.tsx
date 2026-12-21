@@ -32,7 +32,7 @@ export default function GitHubSignInButton() {
       onClick={handleSignIn}
       disabled={isLoading}
       >
-      {isLoading ? "Redirecting..." : "Sign In with GitHub"}
+      {isLoading ? "Signing in..." : "Sign In with GitHub"}
     </Button>
   );
 }
