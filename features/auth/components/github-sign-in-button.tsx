@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { authService } from "../services/auth.service";
 import { Button } from "@/components/ui/button";
+import { GithubLight } from "@/components/ui/svgs/githubLight";
 
 export default function GitHubSignInButton() {
   const [isLoading, setIsLoading] = useState(false);
@@ -32,6 +33,7 @@ export default function GitHubSignInButton() {
       onClick={handleSignIn}
       disabled={isLoading}
       >
+      <GithubLight />
       {isLoading ? "Signing in..." : "Sign In with GitHub"}
     </Button>
   );
