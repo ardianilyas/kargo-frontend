@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import "./globals.css";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib/utils";
 import AuthStateSync from "@/features/auth/components/auth-state-sync";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import { Providers } from "./providers";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Kargo",
+  title: "Kargo - Warehouse Management App",
   description: "A warehouse management app",
 };
 
@@ -25,7 +26,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AuthStateSync />
         <TooltipProvider>
           <Toaster closeButton richColors position="top-right" />
-          {children}
+          <Providers>
+            {children}
+          </Providers>
         </TooltipProvider>
       </body>
     </html>

@@ -80,7 +80,7 @@ export function NavUser({
               <DropdownMenuItem variant="destructive" onClick={() => setLogoutOpen(true)}>
                 <LogOutIcon
                   />
-                Log out
+                Logout
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

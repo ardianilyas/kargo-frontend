@@ -15,6 +15,8 @@ import {
 import { LayoutDashboardIcon, HandTruckIcon, UsersIcon } from "lucide-react"
 import { useAuthStore } from "@/stores/auth.store"
 import { useMemo } from "react"
+import { usePathname } from "next/navigation"
+import { isActiveRoute } from "@/shared/lib/is-active-route"
 
 export type Role = "admin" | "staff" | "user";
 
@@ -31,12 +33,23 @@ const navMain: NavItem[] = [
 ]
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const pathname = usePathname();;
   const user = useAuthStore((state) => state.user);
   const role = user?.role as Role;
 
   const items = useMemo(
-    () => navMain.filter((item) => !item.allowedRoles || (role && item.allowedRoles.includes(role))),
-    [role]
+    () =>
+      navMain
+      .filter(
+        (item) =>
+          !item.allowedRoles ||
+          (role && item.allowedRoles.includes(role))
+      )
+      .map((item) => ({
+        ...item,
+        isActive: isActiveRoute(pathname, item.url),
+      })),
+    [role, pathname]
   )
 
   return (

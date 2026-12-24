@@ -8,7 +8,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import { authClient } from "@/lib/auth-client"
+import { authClient } from "@/shared/lib/auth-client"
 import { useAuthStore } from "@/stores/auth.store"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
@@ -33,7 +33,7 @@ export function LogoutDialog({ open, onOpenChange }: Props) {
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Log out?</AlertDialogTitle>
+          <AlertDialogTitle>Are you sure want to logout?</AlertDialogTitle>
           <AlertDialogDescription>
             You will need to sign in again to access your account.
           </AlertDialogDescription>
