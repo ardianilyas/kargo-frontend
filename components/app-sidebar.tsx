@@ -12,24 +12,23 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { LayoutDashboardIcon, HandTruckIcon, UsersIcon } from "lucide-react"
+import { LayoutDashboardIcon, HandTruckIcon, Ruler } from "lucide-react"
 import { useAuthStore } from "@/stores/auth.store"
 import { useMemo } from "react"
 import { usePathname } from "next/navigation"
 import { isActiveRoute } from "@/shared/lib/is-active-route"
-
-export type Role = "admin" | "staff" | "user";
+import { Role } from "@/shared/types/user-role.type"
 
 type NavItem = {
   title: string
   url: string
   icon: React.ReactNode
-  allowedRoles?: Role[] // omitted = visible to everyone
+  allowedRoles?: Role[]
 }
 
 const navMain: NavItem[] = [
   { title: "Dashboard", url: "/dashboard", icon: <LayoutDashboardIcon /> },
-  { title: "Users", url: "/users", icon: <UsersIcon />, allowedRoles: ["admin"] },
+  { title: "Units", url: "/dashboard/units", icon: <Ruler />, allowedRoles: ["admin", "staff"] },
 ]
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
