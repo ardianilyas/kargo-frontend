@@ -15,7 +15,6 @@ import { UnitActions } from "./unit-actions";
 import { UnitTableSkeleton } from "./unit-table-skeleton";
 import { usePermission } from "@/features/auth/hooks/use-permission";
 import Pagination from "@/components/pagination";
-import { useRouter, useSearchParams } from "next/navigation";
 import { useValidatedPagination, useValidatePagination } from "@/shared/hooks/use-validated-pagination";
 
 export default function UnitListContent() {

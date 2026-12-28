@@ -1,8 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import {
-  Card,
-} from "@/components/ui/card";
-import {
   Table,
   TableBody,
   TableCell,
@@ -25,24 +22,24 @@ export const UnitTableSkeleton = () => {
 
       <TableBody>
         {Array.from({ length: 5 }).map((_, i) => (
-    <TableRow key={i}>
-      <TableCell>
-        <Skeleton className="h-4 w-6" />
-      </TableCell>
+          <TableRow key={i}>
+            <TableCell>
+              <Skeleton className="h-4 w-6" />
+            </TableCell>
 
-      <TableCell>
-        <Skeleton className="h-4 w-32" />
-      </TableCell>
+            <TableCell>
+              <Skeleton className="h-4 w-32" />
+            </TableCell>
 
-      <TableCell>
-        <Skeleton className="h-4 w-12" />
-      </TableCell>
+            <TableCell>
+              <Skeleton className="h-4 w-12" />
+            </TableCell>
 
-      <TableCell>
-        <Skeleton className="h-8 w-8 rounded-md" />
-      </TableCell>
-    </TableRow>
-  ))}
+            <TableCell>
+              <Skeleton className="h-8 w-8 rounded-md" />
+            </TableCell>
+          </TableRow>
+        ))}
       </TableBody>
     </Table>
   );

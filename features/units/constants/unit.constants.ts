@@ -1,5 +1,7 @@
 import { PaginationParams } from "@/shared/types/pagination.type";
 
 export const unitKeys = {
-  all: (params: PaginationParams) => ["units", params] as const,
+  all: ["units"] as const,
+  lists: () => [...unitKeys.all, "list"] as const,
+  list: (params: PaginationParams) => [...unitKeys.lists(), params] as const,
 };
