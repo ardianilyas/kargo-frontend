@@ -8,11 +8,13 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
+  AlertDialogMedia,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 
 import { Unit } from "../types/unit.types";
 import { useDeleteUnit } from "../hooks/use-delete-unit";
+import { Trash2Icon } from "lucide-react";
 
 interface DeleteUnitDialogProps {
   unit: Unit;
@@ -38,8 +40,11 @@ export const DeleteUnitDialog = ({
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent>
+      <AlertDialogContent size="sm">
         <AlertDialogHeader>
+          <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
+            <Trash2Icon />
+          </AlertDialogMedia>
           <AlertDialogTitle>
             Delete Unit?
           </AlertDialogTitle>

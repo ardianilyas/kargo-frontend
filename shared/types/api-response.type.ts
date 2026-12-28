@@ -1,3 +1,5 @@
+import { PaginationMeta } from "./pagination.type";
+
 export interface ApiResponse<T> {
   success: boolean;
   message: string;
@@ -6,13 +8,5 @@ export interface ApiResponse<T> {
 
 export interface PaginatedData<T> {
   data: T[];
-  pagination: {
-    total: number;
-    perPage: number;
-    from: number;
-    to: number;
-    currentPage: number;
-    nextCursor: string | null;
-    prevCursor: string | null;
-  }
+  pagination: PaginationMeta;
 }
