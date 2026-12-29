@@ -14,6 +14,12 @@ export const permissions = {
     update: ["admin"],
     delete: ["admin"],
   },
+  products: {
+    read: ["admin", "staff"],
+    create: ["admin"],
+    update: ["admin"],
+    delete: ["admin"],
+  },
 } as const;
 
 export type Permission = keyof typeof permissions;
