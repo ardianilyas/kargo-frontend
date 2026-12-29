@@ -18,7 +18,7 @@ export const useUpdateUnit = () => {
     }) => updateUnit(id, payload),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: unitKeys.all,
+        queryKey: unitKeys.lists(),
       });
 
       toast.success("Unit updated successfully");

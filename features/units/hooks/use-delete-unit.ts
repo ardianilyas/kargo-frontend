@@ -11,7 +11,7 @@ export const useDeleteUnit = () => {
 
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: unitKeys.all,
+        queryKey: unitKeys.lists(),
       });
 
       toast.success("Unit deleted successfully");

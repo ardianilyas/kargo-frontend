@@ -10,7 +10,7 @@ export const useCreateUnit = () => {
     mutationFn: createUnit,
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: unitKeys.all,
+        queryKey: unitKeys.lists(),
       });
 
       toast.success("Unit created successfully");

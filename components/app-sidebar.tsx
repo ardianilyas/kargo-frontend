@@ -12,7 +12,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { LayoutDashboardIcon, HandTruckIcon, Ruler } from "lucide-react"
+import { LayoutDashboardIcon, HandTruckIcon, Ruler, Tag, Package } from "lucide-react"
 import { useAuthStore } from "@/stores/auth.store"
 import { useMemo } from "react"
 import { usePathname } from "next/navigation"
@@ -29,6 +29,8 @@ type NavItem = {
 const navMain: NavItem[] = [
   { title: "Dashboard", url: "/dashboard", icon: <LayoutDashboardIcon /> },
   { title: "Units", url: "/dashboard/units", icon: <Ruler />, allowedRoles: ["admin", "staff"] },
+  { title: "Category", url: "/dashboard/categories", icon: <Tag />, allowedRoles: ["admin", "staff"] },
+  { title: "Products", url: "/dashboard/products", icon: <Package />, allowedRoles: ["admin", "staff"] },
 ]
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {

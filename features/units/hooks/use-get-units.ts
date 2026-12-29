@@ -5,7 +5,7 @@ import { PaginationParams } from "@/shared/types/pagination.type";
 
 export const useGetUnits = (params: PaginationParams) => {
   return useQuery({
-    queryKey: unitKeys.all(params),
+    queryKey: unitKeys.list(params),
     queryFn: () => getUnits(params),
     placeholderData: (previousData) => previousData,
   });
