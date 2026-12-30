@@ -8,6 +8,7 @@ import { useGetSuppliers } from "../hooks/use-get-suppliers";
 import { SupplierTableSkeleton } from "./supplier-table-skeleton";
 import SupplierActions from "./supplier-actions";
 import { SupplierStatusSwitch } from "./supplier-status-switch";
+import SupplierStatusBadge from "./supplier-status-badge";
 
 export default function SupplierListContent() {
   const { page, perPage, handlePageChange } = useValidatedPagination();
@@ -54,7 +55,11 @@ export default function SupplierListContent() {
                 <TableCell>{supplier.code}</TableCell>
                 <TableCell>{supplier.email}</TableCell>
                 <TableCell>
-                  <SupplierStatusSwitch id={supplier.id} isActive={supplier.isActive} />
+                  {(can("suppliers", "changeStatus")) ? (
+                    <SupplierStatusSwitch id={supplier.id} isActive={supplier.isActive} />
+                  ) : (
+                    <SupplierStatusBadge isActive={supplier.isActive} />
+                  )}
                 </TableCell>
                 {(can("suppliers", "update")) && (
                   <TableCell>
