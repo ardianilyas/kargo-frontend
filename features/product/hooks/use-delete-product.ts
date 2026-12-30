@@ -4,12 +4,12 @@ import { productKeys } from "../constants/product.constant";
 import { toast } from "sonner";
 
 export const useDeleteProduct = () => {
-  const queryCLient = useQueryClient();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: deleteProduct,
     onSuccess: async () => {
-      await queryCLient.invalidateQueries({
+      await queryClient.invalidateQueries({
         queryKey: productKeys.lists(),
       });
 
