@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { updateProduct } from "../api/update-product";
 import { productKeys } from "../constants/product.constant";
 import { toast } from "sonner";
+import { CreateProductInput } from "../schemas/product.schema";
 
 export const useUpdateProduct = () => {
   const queryClient = useQueryClient();
@@ -10,12 +11,7 @@ export const useUpdateProduct = () => {
       id, payload
     }: {
       id: string,
-      payload: {
-        name: string;
-        description: string;
-        categoryId: string;
-        unitId: string;
-      }
+      payload: CreateProductInput,
     }) => updateProduct(id, payload),
     onSuccess: async () => {
       await queryClient.invalidateQueries({

@@ -16,7 +16,7 @@ import { Trash2Icon } from "lucide-react";
 import { Category } from "../types/category.types";
 import { useDeleteCategory } from "../hooks/use-delete-category";
 
-interface DeleteUnitDialogProps {
+interface DeleteCategoryDialogProps {
   category: Category;
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -26,7 +26,7 @@ export default function DeleteCategoryDialog({
   category,
   open,
   onOpenChange,
-}: DeleteUnitDialogProps) {
+}: DeleteCategoryDialogProps) {
   const { mutateAsync, isPending } = useDeleteCategory();
 
   const handleDelete = async () => {
