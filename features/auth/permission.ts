@@ -1,6 +1,6 @@
 import { Role } from "@/shared/types/user-role.type";
 
-// edit permissions here
+// Edit permissions here
 export const permissions = {
   units: {
     read: ["admin", "staff"],
@@ -20,19 +20,29 @@ export const permissions = {
     update: ["admin"],
     delete: ["admin"],
   },
-} as const;
+  suppliers: {
+    read: ["admin", "staff"],
+    create: ["admin"],
+    update: ["admin"],
+    changeStatus: ["admin"],
+  },
+} as const satisfies Record<
+  string,
+  Record<string, readonly Role[]>
+  >;
 
 export type Permission = keyof typeof permissions;
-export type UnitAction = keyof typeof permissions.units;
 
-export function canAccess(
+export type PermissionAction<
+  T extends Permission
+> = keyof (typeof permissions)[T];
+
+export function canAccess<T extends Permission>(
   role: Role | undefined,
-  resource: Permission,
-  action: UnitAction
-) {
+  resource: T,
+  action: PermissionAction<T>
+): boolean {
   if (!role) return false;
 
-  return permissions[resource][action].includes(
-    role as never
-  );
+  return (permissions[resource][action] as readonly Role[]).includes(role);
 }
